@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #020617;
+}
+
+body {
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------ map styling */
+
+.map-country {
+  transition: fill 0.25s ease;
+}
+
+.map-country-hoverable {
+  cursor: pointer;
+}
+
+.map-country-hoverable:hover {
+  fill: #3b4a63;
+}
+
+.glow-player {
+  filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.85));
+}
+
+.glow-bot {
+  filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.85));
+}
+
+@keyframes target-pulse {
+  0%,
+  100% {
+    stroke-opacity: 1;
+    stroke-width: 2.2px;
+  }
+  50% {
+    stroke-opacity: 0.35;
+    stroke-width: 4px;
+  }
+}
+
+@keyframes bot-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes capture-ring {
+  0% {
+    stroke-opacity: 1;
+    stroke-width: 6px;
+  }
+  100% {
+    stroke-opacity: 0;
+    stroke-width: 1px;
+  }
+}
+
+.anim-target {
+  animation: target-pulse 1.1s ease-in-out infinite;
+}
+
+.anim-bot-target {
+  stroke-dasharray: 6 4;
+  animation: bot-dash 0.7s linear infinite;
+}
+
+.anim-ring {
+  animation: capture-ring 1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-target,
+  .anim-bot-target {
+    animation: none;
+  }
+  .anim-ring {
+    animation-duration: 0.01s;
+  }
+  .animate-count-pop,
+  .animate-toast-in,
+  .animate-modal-in {
+    animation: none !important;
+  }
+}
